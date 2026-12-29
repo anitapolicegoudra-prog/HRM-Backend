@@ -1,0 +1,16 @@
+# Maven build output
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Environment variables (never commit real secrets)
+.env
+.env.*
+!.env.example
+
+# Logs & OS/IDE
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.iml

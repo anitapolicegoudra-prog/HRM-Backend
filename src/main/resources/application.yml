@@ -1,0 +1,41 @@
+server:
+  port: ${PORT:${SERVER_PORT:8080}}
+
+spring:
+  application:
+    name: hrm-backend
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:4000/hrms_db?useSSL=true&requireSSL=true&serverTimezone=Asia/Kolkata&createDatabaseIfNotExist=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+        jdbc:
+          time_zone: Asia/Kolkata
+  jackson:
+    time-zone: Asia/Kolkata
+    serialization:
+      write-dates-as-timestamps: false
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:EnterpriseHrmsSuperSecretKeyForJwtSigningMustBeAtLeast256BitsLong2026!}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+    cookie-name: ${JWT_COOKIE_NAME:hrms_auth_token}
+    cookie-secure: ${JWT_COOKIE_SECURE:false}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  invitation:
+    expiration-hours: ${INVITATION_EXPIRATION_HOURS:48}
+  bootstrap:
+    super-admin-email: ${SUPER_ADMIN_EMAIL:superadmin@hrms.com}
+    super-admin-password: ${SUPER_ADMIN_PASSWORD:SuperAdmin@123}
+    super-admin-name: ${SUPER_ADMIN_NAME:System Super Admin}
